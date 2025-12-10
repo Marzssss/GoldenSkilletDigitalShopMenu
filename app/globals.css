@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+/* =========================================
+   GOLDEN SKILLET - TV SIGNAGE DESIGN SYSTEM
+   Enterprise-Grade Digital Menu Board
+   Optimized for 1080p & 4K @ 6-15ft viewing
+   ========================================= */
+
+:root {
+  /* Core Brand Colors */
+  --background: #0D0D0D;
+  --background-elevated: #1A1A1A;
+  --foreground: #F5F5F5;
+
+  /* Brand Palette */
+  --skillet-dark: #0D0D0D;
+  --skillet-charcoal: #1A1A1A;
+  --skillet-gold: #FFC107;
+  --skillet-gold-bright: #FFD54F;
+  --skillet-gold-dim: #C79100;
+  --skillet-red: #D32F2F;
+  --skillet-text: #F5F5F5;
+  --skillet-text-muted: #9E9E9E;
+
+  /* TV-Optimized Font Sizes (clamp for responsive scaling) */
+  --text-item-name: clamp(1.5rem, 2vw, 2.25rem);
+  /* 24px - 36px */
+  --text-item-price: clamp(1.5rem, 2vw, 2.25rem);
+  /* 24px - 36px */
+  --text-item-desc: clamp(1rem, 1.25vw, 1.5rem);
+  /* 16px - 24px */
+  --text-category: clamp(1.75rem, 2.5vw, 3rem);
+  /* 28px - 48px */
+  --text-header: clamp(3rem, 4vw, 5rem);
+  /* 48px - 80px */
+  --text-tagline: clamp(1.25rem, 1.75vw, 2rem);
+  /* 20px - 32px */
+  --text-clock: clamp(2.5rem, 3.5vw, 4rem);
+  /* 40px - 64px */
+  --text-promo-title: clamp(4rem, 6vw, 8rem);
+  /* 64px - 128px */
+  --text-promo-subtitle: clamp(2rem, 3vw, 4rem);
+  /* 32px - 64px */
+
+  /* Spacing Scale */
+  --space-xs: clamp(0.25rem, 0.5vw, 0.5rem);
+  --space-sm: clamp(0.5rem, 1vw, 1rem);
+  --space-md: clamp(1rem, 2vw, 2rem);
+  --space-lg: clamp(1.5rem, 3vw, 3rem);
+  --space-xl: clamp(2rem, 4vw, 4rem);
+
+  /* TV Safe Area (5% on older TVs, 2-3% on modern) */
+  --safe-area: clamp(1.5rem, 3vw, 3rem);
+
+  /* Animation Timings */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 200ms;
+  --duration-normal: 400ms;
+  --duration-slow: 800ms;
+}
+
+/* Base Styles */
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 4K scaling */
+@media (min-width: 3000px) {
+  html {
+    font-size: 24px;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow: hidden;
+  cursor: none;
+  user-select: none;
+}
+
+/* =========================================
+   ANIMATION KEYFRAMES
+   ========================================= */
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 8px rgba(255, 193, 7, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 20px rgba(255, 193, 7, 0.7);
+  }
+}
+
+@keyframes subtle-float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes status-pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.6;
+    transform: scale(1.2);
+  }
+}
+
+/* =========================================
+   UTILITY CLASSES
+   ========================================= */
+
+@layer utilities {
+
+  /* Text Shadows for TV Legibility */
+  .text-shadow-sm {
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+  }
+
+  .text-shadow-md {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+  }
+
+  .text-shadow-lg {
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+  }
+
+  /* Brand Glow Effects */
+  .text-glow-gold {
+    text-shadow: 0 0 20px rgba(255, 193, 7, 0.5), 0 0 40px rgba(255, 193, 7, 0.3);
+  }
+
+  .box-glow-gold {
+    box-shadow: 0 0 20px rgba(255, 193, 7, 0.3), 0 0 40px rgba(255, 193, 7, 0.1);
+  }
+
+  /* Animation Utilities */
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-subtle-float {
+    animation: subtle-float 6s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+
+  .animate-gradient-shift {
+    background-size: 200% 200%;
+    animation: gradient-shift 15s ease infinite;
+  }
+
+  .animate-status-pulse {
+    animation: status-pulse 2s ease-in-out infinite;
+  }
+
+  /* TV-Specific Font Sizes */
+  .text-tv-item {
+    font-size: var(--text-item-name);
+    line-height: 1.3;
+  }
+
+  .text-tv-price {
+    font-size: var(--text-item-price);
+    line-height: 1.3;
+  }
+
+  .text-tv-desc {
+    font-size: var(--text-item-desc);
+    line-height: 1.4;
+  }
+
+  .text-tv-category {
+    font-size: var(--text-category);
+    line-height: 1.2;
+  }
+
+  .text-tv-header {
+    font-size: var(--text-header);
+    line-height: 1.1;
+  }
+
+  .text-tv-tagline {
+    font-size: var(--text-tagline);
+    line-height: 1.3;
+  }
+
+  .text-tv-clock {
+    font-size: var(--text-clock);
+    line-height: 1;
+  }
+
+  .text-tv-promo-title {
+    font-size: var(--text-promo-title);
+    line-height: 1;
+  }
+
+  .text-tv-promo-subtitle {
+    font-size: var(--text-promo-subtitle);
+    line-height: 1.2;
+  }
+
+  /* Safe Area Padding */
+  .p-safe {
+    padding: var(--safe-area);
+  }
+
+  /* Leader Line (dots between item and price) */
+  .leader-line {
+    flex: 1;
+    border-bottom: 2px dotted rgba(255, 255, 255, 0.2);
+    margin: 0 var(--space-sm);
+    margin-bottom: 0.3em;
+  }
+}
+
+/* =========================================
+   CUSTOM SCROLLBAR (hidden for TV)
+   ========================================= */
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
